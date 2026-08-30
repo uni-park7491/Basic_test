@@ -1,176 +1,121 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>우리들의 링크 · Social Profile Cards</title>
-  <meta name="description" content="우리 멤버들의 소셜 네트워크를 한 곳에. 아이콘을 누르면 바로 연결됩니다." />
-  <meta property="og:title" content="우리들의 링크" />
-  <meta property="og:description" content="우리 멤버들의 소셜 네트워크를 한 곳에." />
-  <meta property="og:type" content="website" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>W SC · WebKey Plus 컨트랙트 스캔</title>
+  <meta name="description" content="WebKey Plus 공식 스마트 컨트랙트를 조회하고, 주소를 스캔해 스테이킹·ILO·터빈·레퍼럴·GWKEY·스왑 수수료·실시간 APY를 확인합니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link
-    rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E"
-  />
+  <link rel="icon" href="assets/img/w-sc-logo.png" />
+  <link rel="apple-touch-icon" href="assets/img/w-sc-logo.png" />
 </head>
 <body>
-  <div class="aurora" aria-hidden="true">
-    <span class="aurora__blob aurora__blob--1"></span>
-    <span class="aurora__blob aurora__blob--2"></span>
-    <span class="aurora__blob aurora__blob--3"></span>
-  </div>
+  <div class="app-bg" aria-hidden="true"></div>
 
-  <header class="hero">
-    <div class="hero__inner">
-      <button
-        id="themeToggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="라이트/다크 모드 전환"
-        title="테마 전환"
-      >
-        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2v2.4M12 19.6V22M4.22 4.22l1.7 1.7M18.08 18.08l1.7 1.7M2 12h2.4M19.6 12H22M4.22 19.78l1.7-1.7M18.08 5.92l1.7-1.7" />
-        </svg>
-      </button>
-
-      <p class="hero__eyebrow">S O C I A L &nbsp;·&nbsp; C A R D S</p>
-      <h1 class="hero__title">우리들의 링크</h1>
-      <p class="hero__desc">
-        멤버들의 인스타그램과 여러 소셜 계정을 한 곳에 모았습니다.<br />
-        카드의 아이콘을 누르면 해당 프로필로 바로 이동해요.
-      </p>
-
-      <div class="toolbar">
-        <div class="search">
-          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.6-3.6" />
-          </svg>
-          <input
-            id="search"
-            type="search"
-            class="search__input"
-            placeholder="닉네임 · 소개 · 키워드로 찾기"
-            autocomplete="off"
-            aria-label="멤버 검색"
-          />
-        </div>
-        <div id="tagFilter" class="chips" role="group" aria-label="키워드 필터"></div>
+  <header class="top">
+    <div class="brand">
+      <div class="brand__mark">
+        <img src="assets/img/w-sc-logo.png" alt="W SC 로고" width="52" height="52" />
       </div>
+      <div class="brand__name">
+        <span class="brand__w">W</span>
+        <span class="brand__sc">SC</span>
+      </div>
+    </div>
+    <div class="live-pill" id="livePill" title="온체인 새로고침 주기 1~3분">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="liveLabel">대기</span>
     </div>
   </header>
 
   <main class="wrap">
-    <div id="grid" class="grid" aria-live="polite"></div>
-    <p id="empty" class="empty" hidden>찾는 멤버가 없어요. 다른 키워드로 검색해 보세요.</p>
-  </main>
+    <section class="hero">
+      <div class="hero__logo">
+        <img src="assets/img/w-sc-logo.png" alt="W 로고와 필기체 SC" />
+      </div>
+      <p class="hero__title">WebKey Plus Scanner</p>
+      <p class="hero__sc">SC</p>
+      <p class="hero__desc">
+        지갑·컨트랙트 주소를 넣으면 Anubis Chain 공식 컨트랙트 기준으로<br />
+        스테이킹부터 ILO·터빈·레퍼럴·GWKEY·스왑 수수료·APY까지 읽습니다.
+      </p>
+    </section>
 
-  <footer class="footer">
-    <p class="footer__lead">내 카드도 여기에 올리고 싶다면</p>
-    <button class="cta" type="button" id="openForm">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-      내 프로필 추가하기
-    </button>
-  </footer>
-
-  <!-- ===== 프로필 작성 시트 ===== -->
-  <dialog class="sheet" id="profileDialog" aria-label="내 프로필 작성">
-    <form class="sheet__form" id="profileForm" method="dialog">
-      <header class="sheet__head">
-        <h2 class="sheet__title">내 프로필 만들기</h2>
-        <button class="sheet__close" type="button" id="closeForm" aria-label="닫기">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </header>
-
-      <div class="sheet__body">
-        <div class="sheet__fields">
-          <label class="field">
-            <span class="field__label">닉네임 <em>*</em></span>
-            <input class="field__input" name="name" required maxlength="20" placeholder="예: 지은" autocomplete="off" />
-          </label>
-
-          <label class="field">
-            <span class="field__label">한 줄 역할</span>
-            <input class="field__input" name="role" maxlength="30" placeholder="예: Product Designer" autocomplete="off" />
-          </label>
-
-          <label class="field">
-            <span class="field__label">자기소개 한 줄</span>
-            <textarea class="field__input field__input--area" name="bio" maxlength="90" rows="2"
-              placeholder="예: 쓸모 있는 아름다움을 좋아합니다."></textarea>
-          </label>
-
-          <label class="field">
-            <span class="field__label">해시태그</span>
-            <input class="field__input" name="tags" maxlength="60" placeholder="디자인, 타이포, 모션" autocomplete="off" />
-            <span class="field__hint">쉼표로 구분하세요. # 은 자동으로 붙습니다.</span>
-          </label>
-
-          <fieldset class="field">
-            <span class="field__label">프로필 사진</span>
-            <div class="photo">
-              <span class="photo__thumb" id="photoThumb" aria-hidden="true"></span>
-              <div class="photo__acts">
-                <label class="photo__pick">
-                  사진 고르기
-                  <input type="file" id="photoInput" accept="image/*" hidden />
-                </label>
-                <button class="photo__clear" type="button" id="photoClear" hidden>지우기</button>
-              </div>
-            </div>
-            <span class="field__hint">안 고르면 닉네임 첫 글자로 아바타가 만들어져요.</span>
-          </fieldset>
-
-          <fieldset class="field field--colors">
-            <span class="field__label">카드 포인트 색</span>
-            <div class="swatches" id="swatches"></div>
-          </fieldset>
-
-          <fieldset class="field">
-            <span class="field__label">소셜 링크</span>
-            <div class="links" id="linkRows"></div>
-            <button class="linkadd" type="button" id="addLink">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-              링크 추가
-            </button>
-          </fieldset>
+    <section id="panel-scan" class="panel is-on">
+      <div class="scan">
+        <div class="scan__row">
+          <input
+            id="addrInput"
+            class="scan__input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="0x… 지갑 또는 컨트랙트 주소"
+            aria-label="스캔할 주소"
+          />
+          <button class="btn" id="scanBtn" type="button">스캔</button>
         </div>
-
-        <aside class="sheet__preview">
-          <span class="field__label">미리보기</span>
-          <div id="previewSlot" class="preview-slot"></div>
-        </aside>
+        <div class="scan__row" style="margin-top:8px">
+          <button class="btn btn--ghost" id="refreshBtn" type="button">새로고침</button>
+          <button class="btn btn--ghost" id="officialScanBtn" type="button">ADAO2 토큰</button>
+        </div>
+        <p class="scan__hint">공식 DApp 초대 링크의 referrer 주소, 또는 조회할 지갑을 넣으세요. 오차 1~3분.</p>
+        <div class="chips" id="quickChips"></div>
+        <p class="err" id="scanErr" hidden></p>
       </div>
 
-      <footer class="sheet__foot">
-        <p class="sheet__note" id="formNote"></p>
-        <div class="sheet__actions">
-          <button class="btn btn--ghost" type="button" id="cancelForm">취소</button>
-          <button class="btn btn--primary" type="submit">내 카드 만들기</button>
-        </div>
-      </footer>
-    </form>
-  </dialog>
+      <div class="meta-bar">
+        <span id="updatedAt">아직 스캔하지 않았습니다</span>
+        <span class="status" id="netStatus">Anubis · 6714</span>
+      </div>
 
-  <script src="assets/js/icons.js"></script>
-  <script src="data/members.js"></script>
+      <div id="overview" class="grid"></div>
+      <div id="modules" class="grid"></div>
+    </section>
+
+    <section id="panel-official" class="panel">
+      <div class="card">
+        <h2>공식주소 <span>adao2.io 번들 동기화</span></h2>
+        <p class="note">WebKey Plus DApp(<a href="https://adao2.io" target="_blank" rel="noopener">adao2.io</a>)이 체인 6714에 박아 둔 주소입니다. 가짜 도메인·유사 컨트랙트와 대조하세요.</p>
+        <input id="offSearch" class="search-off" type="search" placeholder="이름 · 카테고리 · 0x 주소 검색" />
+        <div class="filter" id="offFilter"></div>
+        <div class="list" id="offList"></div>
+      </div>
+      <div class="card">
+        <h2>레거시 BSC</h2>
+        <div class="list" id="legacyList"></div>
+      </div>
+    </section>
+
+    <section id="panel-brief" class="panel">
+      <div class="card" id="briefCard"></div>
+    </section>
+
+    <p class="disclaimer">
+      W SC는 공식 DApp이 아닙니다. 읽기 전용 스캔이며 매수·매도·스테이킹을 권유하지 않습니다.
+      수수료·APY는 온체인 feeRatio/PRECISION·epoch 분배량과 RocketSwap 0.3%를 반영합니다.
+      원금 손실·리베이스 수량 증가≠가치 증가·ILO 청구는 터빈으로 이동합니다.
+    </p>
+  </main>
+
+  <nav class="tabs" aria-label="주요 화면">
+    <button type="button" data-tab="scan" class="is-on">스캔</button>
+    <button type="button" data-tab="official">공식주소</button>
+    <button type="button" data-tab="brief">리서치</button>
+  </nav>
+
+  <script src="data/official.js"></script>
+  <script src="assets/js/chain.js"></script>
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/form.js"></script>
 </body>
 </html>

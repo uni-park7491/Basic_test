@@ -1,1 +1,1 @@
-이 폴더에 프로필 사진을 넣고 members.js 에서 "assets/img/파일이름.jpg" 로 불러오세요.
+W SC 브랜드 로고(`w-sc-logo.png`)를 둡니다. 상단 W, 하단 필기체 SC.
